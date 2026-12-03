@@ -1,4 +1,5 @@
 import { profile, expertise, experience, honors, education, projects, publications, principles, chapters, techIcons, skillGrid } from "./data.js";
+import { illustration } from "./illustrations.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s = "") => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -15,10 +16,10 @@ const ICON = {
   arrow: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg>`,
 };
 
-const sig = () => `<div class="sig"><span>${esc(profile.name)}</span><span>Portfolio 2026</span></div>`;
+const divider = () => `<div class="divider reveal" aria-hidden="true">${STAR}</div>`;
 const marquee = (rev = false) => {
-  const unit = `<span>${esc(profile.name)} ${STAR}</span><span>Portfolio 2026 ${STAR}</span>`;
-  const run = unit.repeat(6);
+  const unit = ["Software", "Machine Learning", "AI", "Quantum", "Security"].map((w) => `<span>${w} ${STAR}</span>`).join("");
+  const run = unit.repeat(3);
   return `<div class="marquee${rev ? " rev" : ""}" aria-hidden="true"><div class="marquee-track">${run}${run}</div></div>`;
 };
 const tile = (name) => techIcons[name]
@@ -55,7 +56,7 @@ const hero = `
       <a class="btn btn-ghost" href="${profile.resume}" target="_blank" rel="noopener">Download resume</a>
       <a class="btn btn-ghost" href="mailto:${profile.email}">Hire me</a>
     </div>
-    ${sig()}
+    ${divider()}
   </div>
 </header>`;
 
@@ -127,7 +128,7 @@ const about = `
     </div>
 
     <div class="stats reveal">${profile.stats.map((s) => `<div><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("")}</div>
-    ${sig()}
+    ${divider()}
   </div>
 </section>`;
 
@@ -147,9 +148,8 @@ function projectModule(p) {
       <div><small>Status</small><span style="font-size:13px;font-weight:600">Open source</span></div>
     </div>`;
   const flow = `<div class="flow"><h4>Architecture ${STAR}</h4><ol>${p.architecture.map((a) => `<li>${esc(a)}</li>`).join("")}</ol></div>`;
-  const visual = p.image
-    ? `<div class="shot"><img src="${p.image}" alt="${esc(p.title)} screenshot" loading="lazy" onerror="const s=this.closest('.shot');s.nextElementSibling.hidden=false;s.remove()"/></div><div hidden>${flow}</div>${swatches}`
-    : `${flow}${swatches}`;
+  const art = illustration(p.id);
+  const visual = art ? `<div class="shot art">${art}</div>${swatches}` : `${flow}${swatches}`;
 
   return `
   <section class="module${flip ? " flip" : ""}">
@@ -170,13 +170,12 @@ function projectModule(p) {
         </div>
         <div class="mod-visual reveal">${visual}</div>
       </div>
-      ${sig()}
+      ${divider()}
     </div>
   </section>`;
 }
 
 const work = chapters.map((c) => `
-  ${c.no !== "01" ? marquee(c.no === "03") : ""}
   <div class="band" ${c.no === "01" ? 'id="work"' : ""}>
     <h2>${c.title.map(esc).join("<br/>")}</h2>
     <div class="num" aria-hidden="true">${c.no}</div>
@@ -187,7 +186,6 @@ const work = chapters.map((c) => `
 /* ───────── PUBLICATIONS ───────── */
 const count = (s) => publications.filter((p) => p.status === s).length;
 const pubs = `
-${marquee()}
 <div class="band" id="research"><h2>Research &<br/>Publications</h2><div class="num" aria-hidden="true">0${chapters.length + 1}</div></div>
 <section class="pubs">
   <div class="wrap">
@@ -215,7 +213,7 @@ ${marquee()}
           ${p.url ? `<a class="read" href="${p.url}" target="_blank" rel="noopener">Read paper ↗</a>` : `<span class="auth" style="font-style:italic">Link coming soon</span>`}
         </article>`).join("")}
     </div>
-    ${sig()}
+    ${divider()}
   </div>
 </section>`;
 
@@ -235,13 +233,12 @@ const how = `
       <div><b data-k="langs">—</b><span>Languages</span></div>
     </div>
     <p class="gh-note">Pulled live from the GitHub API · <a href="${profile.links.github}" target="_blank" rel="noopener" style="text-decoration:underline">github.com/${profile.githubUser}</a></p>
-    ${sig()}
+    ${divider()}
   </div>
 </section>`;
 
 /* ───────── THANKS / CONTACT ───────── */
 const thanks = `
-${marquee()}
 <section class="thanks grain" id="contact">
   ${STAR.replace('class="star"', 'class="star big"')}
   <h2>Thanks for watching</h2>
