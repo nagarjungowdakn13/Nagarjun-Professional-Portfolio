@@ -11,7 +11,7 @@
   --display: "Anton", "Bebas Neue", Impact, sans-serif;
   --sans: "Poppins", system-ui, sans-serif;
   --page: 1320px;
-  --frame: clamp(0px, 12vw - 60px, 3cm); /* grey strip each side of the page: ~3cm on desktop, none on phones */
+  --frame: clamp(0px, 12vw - 60px, 2cm); /* grey strip each side of the page: ~2cm on desktop, none on phones */
   --gutter: max(0px, calc((100% - var(--page)) / 2)); /* resolves against the element it is used on */
 }
 
