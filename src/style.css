@@ -138,7 +138,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .stats b { display: block; font-family: var(--display); color: var(--blue); font-size: clamp(30px, 3.6vw, 46px); font-weight: 400; line-height: 1; }
 .stats span { font-size: 12.5px; font-weight: 500; color: var(--ink-soft); }
 .honors { display: grid; gap: 14px; }
-.honor { padding: 16px 18px; border-radius: 16px; background: #fff; border-left: 5px solid var(--blue); box-shadow: 0 8px 24px -18px rgba(0,0,0,.4); }
+.honor { padding: 16px 18px; border-radius: 16px; background: #fff; box-shadow: 0 8px 24px -18px rgba(0,0,0,.4); }
 .honor b { display: block; font-weight: 700; margin-bottom: 2px; }
 .honor span { font-size: 14.5px; color: var(--ink-soft); }
 
