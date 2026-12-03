@@ -28,7 +28,7 @@ export const profile = {
   stats: [
     { value: "12+", label: "shipped projects" },
     { value: "11", label: "research papers" },
-    { value: "3", label: "IEEE Xplore pubs" },
+    { value: "3", label: "IEEE Xplore publications" },
     { value: "1,000+", label: "users on platform I built" },
   ],
   links: {
@@ -70,7 +70,7 @@ export const expertise = [
 
 export const experience = [
   {
-    role: "Founding Member & Head of R&D",
+    role: "Software Engineer & Head of R&D",
     org: "Arventiq Labs",
     place: "Bengaluru",
     dates: "Jan 2026 – Present",
