@@ -11,18 +11,19 @@
   --display: "Anton", "Bebas Neue", Impact, sans-serif;
   --sans: "Poppins", system-ui, sans-serif;
   --page: 1320px;
+  --gutter: max(0px, calc((100vw - var(--page)) / 2)); /* empty space beside the content on wide screens */
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-body { font-family: var(--sans); color: var(--ink); background: #f2f0ec; -webkit-font-smoothing: antialiased; }
+body { font-family: var(--sans); color: var(--ink); background: var(--cream); -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
 
-/* The template is a single centered "sheet" */
-.sheet { max-width: var(--page); margin: 0 auto; background: var(--cream); box-shadow: 0 0 0 1px rgba(0,0,0,.04), 0 30px 80px -40px rgba(0,0,0,.25); overflow: hidden; }
-.wrap { padding: 0 clamp(20px, 5vw, 66px); }
+/* Backgrounds run full width; content stays within --page */
+.sheet { background: var(--cream); overflow: hidden; }
+.wrap { max-width: var(--page); margin: 0 auto; padding: 0 clamp(20px, 5vw, 66px); }
 
 /* ───────────── Top nav (floating pill) ───────────── */
 .nav { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 4px;
@@ -142,8 +143,8 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 
 /* ───────────── Chapter band (big blue 01/02) ───────────── */
 .band { position: relative; background: var(--blue); color: #fff; height: clamp(220px, 22vw, 290px); overflow: hidden; display: flex; align-items: center; }
-.band h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(56px, 7.2vw, 86px); line-height: .98; text-align: center; padding-left: clamp(30px, 11vw, 150px); position: relative; z-index: 1; }
-.band .num { position: absolute; right: clamp(-20px, 4vw, 110px); top: 50%; transform: translateY(-46%); font-family: var(--sans); font-weight: 800; font-style: italic; color: var(--blue-ghost); opacity: .85; font-size: clamp(260px, 34vw, 470px); letter-spacing: -.06em; line-height: 1; user-select: none; }
+.band h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(56px, 7.2vw, 86px); line-height: .98; text-align: center; padding-left: calc(var(--gutter) + clamp(30px, 11vw, 150px)); position: relative; z-index: 1; }
+.band .num { position: absolute; right: calc(var(--gutter) + clamp(-20px, 4vw, 110px)); top: 50%; transform: translateY(-46%); font-family: var(--sans); font-weight: 800; font-style: italic; color: var(--blue-ghost); opacity: .85; font-size: clamp(260px, 34vw, 470px); letter-spacing: -.06em; line-height: 1; user-select: none; }
 
 /* ───────────── Project module ───────────── */
 .module { padding-top: 70px; }
