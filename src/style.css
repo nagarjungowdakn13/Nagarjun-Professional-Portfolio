@@ -11,7 +11,7 @@
   --display: "Anton", "Bebas Neue", Impact, sans-serif;
   --sans: "Poppins", system-ui, sans-serif;
   --page: 1320px;
-  --frame: 2cm; /* grey strip each side of the page, on every device */
+  --frame: 2cm; /* grey strip each side of the page on PC/laptop; removed on touch devices below */
   --gutter: max(0px, calc((100% - var(--page)) / 2)); /* resolves against the element it is used on */
 }
 
@@ -267,5 +267,8 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 @keyframes caret { 50% { border-color: transparent; } }
 @keyframes fade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
+
+/* Phones and tablets (touch screens): no grey side strips */
+@media (hover: none) and (pointer: coarse) { :root { --frame: 0px; } }
 
 /* No breakpoints: phones and tablets render the desktop layout scaled to fit (see viewport meta in index.html). */
